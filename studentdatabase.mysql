@@ -1,0 +1,17 @@
+CREATE TABLE Students (
+    Student_ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(30),
+    Marks INT,
+    City VARCHAR(30)
+);
+INSERT INTO Students VALUES
+(101, 'Anu', 'BCA', 85, 'Chennai'),
+(102, 'Ravi', 'BSc', 90, 'Madurai'),
+(103, 'Priya', 'BCA', 75, 'Chennai'),
+(104, 'Kavi', 'BCom', 65, 'Trichy'),
+(105, 'Meena', 'BSc', 95, 'Salem');
+SELECT * FROM Students;
+SELECT * FROM Students WHERE Marks > 80;
+UPDATE Students SET Marks = 88 WHERE Student_ID = 101;
+DELETE FROM Students WHERE Student_ID = 104;
