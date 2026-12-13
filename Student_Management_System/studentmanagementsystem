@@ -1,0 +1,48 @@
+-- STUDENT MANAGEMENT SYSTEM
+
+-- Select database
+USE shaj;
+
+-- Create student table
+CREATE TABLE Student_Info (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50),
+    Department VARCHAR(30),
+    Marks INT,
+    City VARCHAR(30)
+);
+
+-- Insert student records
+INSERT INTO Student_Info VALUES
+(101, 'Anu', 'BSc CS', 85, 'Chennai'),
+(102, 'Ravi', 'BCA', 90, 'Madurai'),
+(103, 'Priya', 'BSc CS', 75, 'Chennai'),
+(104, 'Kavi', 'BCom', 65, 'Trichy'),
+(105, 'Meena', 'BCA', 95, 'Salem');
+
+-- Display all students
+SELECT * FROM Student_Info;
+
+-- Students scoring above 80
+SELECT * FROM Student_Info
+WHERE Marks > 80;
+
+-- Students from Chennai
+SELECT * FROM Student_Info
+WHERE City = 'Chennai';
+
+-- Arrange marks in descending order
+SELECT * FROM Student_Info
+ORDER BY Marks DESC;
+
+-- Find highest marks
+SELECT MAX(Marks) AS Highest_Marks
+FROM Student_Info;
+
+-- Calculate average marks
+SELECT AVG(Marks) AS Average_Marks
+FROM Student_Info;
+
+-- Count total students
+SELECT COUNT(*) AS Total_Students
+FROM Student_Info;

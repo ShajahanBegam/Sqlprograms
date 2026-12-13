@@ -1,0 +1,137 @@
+ PROJECT 3: LIBRARY MANAGEMENT SYSTEM
+
+USE shaj;
+
+-- 1. CREATE BOOKS TABLE
+CREATE TABLE Books (
+    Book_ID INT PRIMARY KEY,
+    Book_Name VARCHAR(100),
+    Author VARCHAR(50),
+    Category VARCHAR(30),
+    Price INT
+);
+
+-- 2. CREATE MEMBERS TABLE
+CREATE TABLE Members (
+    Member_ID INT PRIMARY KEY,
+    Member_Name VARCHAR(50),
+    City VARCHAR(30)
+);
+
+-- 3. CREATE BORROWING TABLE
+CREATE TABLE Borrowing (
+    Borrow_ID INT PRIMARY KEY,
+    Book_ID INT,
+    Member_ID INT,
+    Borrow_Date DATE,
+    Return_Date DATE,
+    FOREIGN KEY (Book_ID) REFERENCES Books(Book_ID),
+    FOREIGN KEY (Member_ID) REFERENCES Members(Member_ID)
+);
+
+-- 4. INSERT BOOK DETAILS
+INSERT INTO Books VALUES
+(1, 'Python Basics', 'John Smith', 'Programming', 450),
+(2, 'Java Programming', 'James Gosling', 'Programming', 550),
+(3, 'Data Science', 'Andrew Park', 'Technology', 600),
+(4, 'Wings of Fire', 'APJ Abdul Kalam', 'Biography', 300),
+(5, 'SQL for Beginners', 'Mark Lee', 'Programming', 400);
+
+-- 5. INSERT MEMBER DETAILS
+INSERT INTO Members VALUES
+(101, 'Anu', 'Chennai'),
+(102, 'Ravi', 'Madurai'),
+(103, 'Priya', 'Chennai'),
+(104, 'Meena', 'Salem'),
+(105, 'Arun', 'Trichy');
+
+-- 6. INSERT BORROWING DETAILS
+INSERT INTO Borrowing VALUES
+(1, 1, 101, '2026-12-01', '2026-12-10'),
+(2, 2, 102, '2026-12-02', NULL),
+(3, 3, 103, '2026-12-03', NULL),
+(4, 4, 104, '2026-12-04', '2026-12-08'),
+(5, 5, 101, '2026-12-05', NULL);
+
+-- 7. DISPLAY ALL BOOKS
+SELECT * FROM Books;
+
+-- 8. DISPLAY ALL MEMBERS
+SELECT * FROM Members;
+
+-- 9. DISPLAY BORROWING DETAILS
+SELECT * FROM Borrowing;
+
+-- 10. BOOKS WITH PRICE ABOVE 400
+SELECT * FROM Books
+WHERE Price > 400;
+
+-- 11. PROGRAMMING BOOKS
+SELECT * FROM Books
+WHERE Category = 'Programming';
+
+-- 12. SORT BOOKS BY PRICE
+SELECT * FROM Books
+ORDER BY Price DESC;
+
+-- 13. TOTAL NUMBER OF BOOKS
+SELECT COUNT(*) AS Total_Books
+FROM Books;
+
+-- 14. AVERAGE BOOK PRICE
+SELECT AVG(Price) AS Average_Price
+FROM Books;
+
+-- 15. BOOKS BORROWED BY MEMBERS
+SELECT
+    Members.Member_Name,
+    Books.Book_Name,
+    Borrowing.Borrow_Date,
+    Borrowing.Return_Date
+FROM Borrowing
+INNER JOIN Members
+ON Borrowing.Member_ID = Members.Member_ID
+INNER JOIN Books
+ON Borrowing.Book_ID = Books.Book_ID;
+
+-- 16. BOOKS NOT YET RETURNED
+SELECT
+    Members.Member_Name,
+    Books.Book_Name
+FROM Borrowing
+INNER JOIN Members
+ON Borrowing.Member_ID = Members.Member_ID
+INNER JOIN Books
+ON Borrowing.Book_ID = Books.Book_ID
+WHERE Borrowing.Return_Date IS NULL;
+
+-- 17. NUMBER OF BOOKS BORROWED BY EACH MEMBER
+SELECT
+    Members.Member_Name,
+    COUNT(Borrowing.Borrow_ID) AS Total_Borrowed
+FROM Members
+LEFT JOIN Borrowing
+ON Members.Member_ID = Borrowing.Member_ID
+GROUP BY Members.Member_ID, Members.Member_Name;
+
+-- 18. UPDATE BOOK PRICE
+UPDATE Books
+SET Price = 500
+WHERE Book_ID = 1;
+
+-- 19. VERIFY UPDATED PRICE
+SELECT * FROM Books
+WHERE Book_ID = 1;
+
+-- 20. FINAL BORROWING REPORT
+SELECT
+    Borrowing.Borrow_ID,
+    Members.Member_Name,
+    Books.Book_Name,
+    Borrowing.Borrow_Date,
+    Borrowing.Return_Date
+FROM Borrowing
+INNER JOIN Members
+ON Borrowing.Member_ID = Members.Member_ID
+INNER JOIN Books
+ON Borrowing.Book_ID = Books.Book_ID;

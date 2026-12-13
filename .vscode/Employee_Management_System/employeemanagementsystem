@@ -1,0 +1,89 @@
+-- EMPLOYEE MANAGEMENT SYSTEM
+-- Database: shaj
+
+USE shaj;
+
+-- 1. CREATE TABLE
+CREATE TABLE Employee (
+    Employee_ID INT PRIMARY KEY,
+    Employee_Name VARCHAR(50),
+    Department VARCHAR(30),
+    Salary INT,
+    City VARCHAR(30)
+);
+
+-- 2. INSERT EMPLOYEE RECORDS
+INSERT INTO Employee VALUES
+(201, 'Arun', 'IT', 35000, 'Chennai'),
+(202, 'Priya', 'HR', 28000, 'Chennai'),
+(203, 'Rahul', 'Finance', 40000, 'Bangalore'),
+(204, 'Divya', 'IT', 45000, 'Hyderabad'),
+(205, 'Karthik', 'Sales', 30000, 'Chennai'),
+(206, 'Meena', 'Finance', 50000, 'Bangalore'),
+(207, 'Sara', 'HR', 32000, 'Chennai');
+
+-- 3. DISPLAY ALL EMPLOYEES
+SELECT * FROM Employee;
+
+-- 4. EMPLOYEES EARNING ABOVE 35000
+SELECT * FROM Employee
+WHERE Salary > 35000;
+
+-- 5. EMPLOYEES WORKING IN IT
+SELECT * FROM Employee
+WHERE Department = 'IT';
+
+-- 6. EMPLOYEES FROM CHENNAI
+SELECT * FROM Employee
+WHERE City = 'Chennai';
+
+-- 7. HIGHEST SALARY
+SELECT MAX(Salary) AS Highest_Salary
+FROM Employee;
+
+-- 8. LOWEST SALARY
+SELECT MIN(Salary) AS Lowest_Salary
+FROM Employee;
+
+-- 9. AVERAGE SALARY
+SELECT AVG(Salary) AS Average_Salary
+FROM Employee;
+
+-- 10. TOTAL EMPLOYEES
+SELECT COUNT(*) AS Total_Employees
+FROM Employee;
+
+-- 11. TOTAL SALARY
+SELECT SUM(Salary) AS Total_Salary
+FROM Employee;
+
+-- 12. DEPARTMENT-WISE EMPLOYEE COUNT
+SELECT Department, COUNT(*) AS Total_Employees
+FROM Employee
+GROUP BY Department;
+
+-- 13. DEPARTMENT-WISE AVERAGE SALARY
+SELECT Department, AVG(Salary) AS Average_Salary
+FROM Employee
+GROUP BY Department;
+
+-- 14. SORT EMPLOYEES BY SALARY
+SELECT * FROM Employee
+ORDER BY Salary DESC;
+
+-- 15. UPDATE EMPLOYEE SALARY
+UPDATE Employee
+SET Salary = 38000
+WHERE Employee_ID = 201;
+
+-- 16. VERIFY UPDATED SALARY
+SELECT * FROM Employee
+WHERE Employee_ID = 201;
+
+-- 17. DELETE AN EMPLOYEE (OPTIONAL)
+-- Uncomment only if you want to delete this record.
+-- DELETE FROM Employee
+-- WHERE Employee_ID = 207;
+
+-- 18. FINAL EMPLOYEE RECORDS
+SELECT * FROM Employee;
